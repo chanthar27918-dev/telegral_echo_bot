@@ -29,4 +29,9 @@ def webhook():
             }
         )
 
-    return "OK"
+    return "OK" requests.post(
+    f"{URL}/setWebhook",
+    json={
+        "url": os.environ["RENDER_EXTERNAL_URL"] + "/webhook"
+    }
+    )
